@@ -51,7 +51,7 @@ function applyGrade(n) {
 }
 
 /* ---------- Dibujos (SVG estáticos, sin animaciones internas) ---------- */
-function titoSVG() {
+function drawTito(wear) {
   return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
   <line x1="50" y1="20" x2="50" y2="8" stroke="#1f5fbf" stroke-width="4" stroke-linecap="round"/>
   <circle cx="50" cy="7" r="6" fill="#ffd23f" stroke="#e0a800" stroke-width="2"/>
@@ -64,10 +64,10 @@ function titoSVG() {
   <circle cx="42.5" cy="41.5" r="2.4" fill="#fff"/><circle cx="62.5" cy="41.5" r="2.4" fill="#fff"/>
   <path d="M42 53 Q50 59 58 53" stroke="#1d2b45" stroke-width="3" fill="none" stroke-linecap="round"/>
   <circle cx="30.5" cy="54" r="4" fill="#ff9ec7"/><circle cx="69.5" cy="54" r="4" fill="#ff9ec7"/>
-  ${Wardrobe.layers('A', PF.wear.A)}
+  ${Wardrobe.layers('A', wear)}
 </svg>`;
 }
-function lulaSVG() {
+function drawLula(wear) {
   return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
   <path d="M74 84 Q96 80 90 60" stroke="#d94f93" stroke-width="7" fill="none" stroke-linecap="round"/>
   <ellipse cx="50" cy="86" rx="22" ry="11" fill="#ff8cc6" stroke="#d94f93" stroke-width="3.5"/>
@@ -82,9 +82,43 @@ function lulaSVG() {
   <path d="M43 61 Q46.5 65 50 61 Q53.5 65 57 61" stroke="#2d2a4a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
   <g stroke="#c93a82" stroke-width="2" stroke-linecap="round"><line x1="22" y1="55" x2="34" y2="57"/><line x1="22" y1="62" x2="34" y2="60"/><line x1="78" y1="55" x2="66" y2="57"/><line x1="78" y1="62" x2="66" y2="60"/></g>
   <circle cx="28" cy="58" r="4.5" fill="#ffb3d6"/><circle cx="72" cy="58" r="4.5" fill="#ffb3d6"/>
-  ${Wardrobe.layers('B', PF.wear.B)}
+  ${Wardrobe.layers('B', wear)}
 </svg>`;
 }
+function drawCoco(wear) {
+  return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <path d="M70 86 Q94 84 95 64" stroke="#1c7a3b" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <path d="M70 86 Q92 84 93 66" stroke="#5cc96f" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <ellipse cx="50" cy="86" rx="22" ry="11" fill="#5cc96f" stroke="#1c7a3b" stroke-width="3.5"/>
+  <path d="M30 26 L36 9 L45 21 Z M44 20 L51 4 L58 20 Z M56 21 L65 9 L70 26 Z" fill="#ffd23f" stroke="#c99a00" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="80" y="52" width="14" height="9" rx="4.5" fill="#1c7a3b"/><rect x="6" y="52" width="14" height="9" rx="4.5" fill="#1c7a3b"/>
+  <ellipse cx="50" cy="48" rx="34" ry="30" fill="#5cc96f" stroke="#1c7a3b" stroke-width="4"/>
+  <ellipse cx="50" cy="61" rx="19" ry="11" fill="#c8f2c2"/>
+  <circle cx="39" cy="43" r="6.5" fill="#1d2b45"/><circle cx="61" cy="43" r="6.5" fill="#1d2b45"/>
+  <circle cx="41.5" cy="40.5" r="2.4" fill="#fff"/><circle cx="63.5" cy="40.5" r="2.4" fill="#fff"/>
+  <circle cx="46" cy="56" r="1.8" fill="#1c7a3b"/><circle cx="54" cy="56" r="1.8" fill="#1c7a3b"/>
+  <path d="M42 63 Q50 69 58 63" stroke="#1d2b45" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <circle cx="27" cy="55" r="4" fill="#ff9ec7"/><circle cx="73" cy="55" r="4" fill="#ff9ec7"/>
+  ${Wardrobe.layers('coco', wear)}
+</svg>`;
+}
+function drawKiwi(wear) {
+  return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <path d="M38 88 L34 97 M38 88 L38 98 M38 88 L42 97 M62 88 L58 97 M62 88 L62 98 M62 88 L66 97" stroke="#ff7a1a" stroke-width="3.5" stroke-linecap="round"/>
+  <ellipse cx="13" cy="60" rx="8" ry="14" transform="rotate(20 13 60)" fill="#ffb000" stroke="#c97a00" stroke-width="3"/>
+  <ellipse cx="87" cy="60" rx="8" ry="14" transform="rotate(-20 87 60)" fill="#ffb000" stroke="#c97a00" stroke-width="3"/>
+  <path d="M50 22 Q42 6 50 3 Q50 12 58 7 Q56 16 50 22 Z" fill="#ffc53d" stroke="#c97a00" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="50" cy="56" r="36" fill="#ffc53d" stroke="#c97a00" stroke-width="4"/>
+  <ellipse cx="50" cy="72" rx="20" ry="14" fill="#ffe59a"/>
+  <circle cx="39" cy="46" r="6.5" fill="#2d2a4a"/><circle cx="61" cy="46" r="6.5" fill="#2d2a4a"/>
+  <circle cx="41.5" cy="43.5" r="2.4" fill="#fff"/><circle cx="63.5" cy="43.5" r="2.4" fill="#fff"/>
+  <path d="M42 54 L58 54 L50 64 Z" fill="#ff7a1a" stroke="#c94f00" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="28" cy="58" r="4.5" fill="#ff9ec7"/><circle cx="72" cy="58" r="4.5" fill="#ff9ec7"/>
+  ${Wardrobe.layers('kiwi', wear)}
+</svg>`;
+}
+function titoSVG() { return P.A.svg(); }
+function lulaSVG() { return P.B.svg(); }
 function houseSVG(c, dark) {
   return `<svg viewBox="0 0 100 100"><path d="M50 8 L94 46 H81 V90 H19 V46 H6 Z" fill="${c}" stroke="${dark}" stroke-width="5" stroke-linejoin="round"/>
   <rect x="39" y="58" width="22" height="32" rx="5" fill="#fff8e1" stroke="${dark}" stroke-width="4"/>
@@ -106,10 +140,32 @@ function arrowSVG(dir) {
   return `<svg viewBox="0 0 40 40" style="transform:rotate(${ROT[dir]}deg)"><path d="M5 15h17V7l14 13-14 13v-8H5z" fill="#fff" stroke="rgba(0,0,0,.25)" stroke-width="2" stroke-linejoin="round"/></svg>`;
 }
 
-const P = {
-  A: { name: 'Tito', color: '#4da3ff', dark: '#1f5fbf', svg: titoSVG },
-  B: { name: 'Lula', color: '#ff8cc6', dark: '#c93a82', svg: lulaSVG }
+// Personajes: cada chico elige el suyo en el inicio (◀ ▶). A = izquierda, B = derecha.
+// ui = color, oscuro y claro de su lado de la pantalla (paneles, botones).
+const CHARS = {
+  tito: { name: 'Tito', emo: '🤖', color: '#4da3ff', dark: '#1f5fbf', ui: ['#3b8cff', '#1f5fbf', '#dcebff'], draw: drawTito },
+  lula: { name: 'Lula', emo: '🐱', color: '#ff8cc6', dark: '#c93a82', ui: ['#ff5fa8', '#c93a82', '#ffe0ef'], draw: drawLula },
+  coco: { name: 'Coco', emo: '🦖', color: '#5cc96f', dark: '#1c7a3b', ui: ['#2fb35a', '#1c7a3b', '#d9f5e1'], draw: drawCoco },
+  kiwi: { name: 'Kiwi', emo: '🐤', color: '#ffc53d', dark: '#c97a00', ui: ['#ff9f1c', '#c96f00', '#ffedd2'], draw: drawKiwi }
 };
+const CHARS_KEY = 'programitos-chars', CHOICE_DEF = { A: 'tito', B: 'lula' };
+const CHOICE = (() => {
+  try { const c = JSON.parse(localStorage.getItem(CHARS_KEY)); if (c && CHARS[c.A] && CHARS[c.B] && c.A !== c.B) return c; } catch (e) {}
+  return Object.assign({}, CHOICE_DEF);
+})();
+function saveChars() { try { localStorage.setItem(CHARS_KEY, JSON.stringify(CHOICE)); } catch (e) {} }
+function applyChars() {
+  const r = document.documentElement.style;
+  ['A', 'B'].forEach(s => { const [c, d, l] = CHARS[CHOICE[s]].ui, k = s.toLowerCase(); r.setProperty(`--${k}`, c); r.setProperty(`--${k}-dark`, d); r.setProperty(`--${k}-light`, l); });
+}
+const seatOf = s => ({
+  get name() { return CHARS[CHOICE[s]].name; }, get emo() { return CHARS[CHOICE[s]].emo; },
+  get color() { return CHARS[CHOICE[s]].color; }, get dark() { return CHARS[CHOICE[s]].dark; },
+  svg: () => CHARS[CHOICE[s]].draw(PF.wear[s])
+});
+const P = { A: seatOf('A'), B: seatOf('B') };
+// Los textos dicen "Tito" y "Lula" por el lado (izquierda/derecha): se cambian por los elegidos
+const nm = t => String(t).replace(/Tito|Lula/g, m => P[m === 'Tito' ? 'A' : 'B'].name);
 
 /* ---------- Guardado y sesión de la clase ---------- */
 // El progreso vence a los 45 minutos de que la pareja empieza (ver session.js). El reloj se puede correr
@@ -214,7 +270,7 @@ const Voice = {
     if (!S.save.voice || !window.speechSynthesis || !t) return;
     try {
       speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(t.replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu, ''));
+      const u = new SpeechSynthesisUtterance(nm(t).replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu, ''));
       u.lang = 'es-AR'; if (this.v) u.voice = this.v; u.rate = .95; u.pitch = 1.15;
       speechSynthesis.speak(u);
     } catch (e) {}
@@ -255,8 +311,9 @@ function setWorld(w) { document.body.className = (GRADE === 2 ? 'g2 x' : 'w') + 
 
 /* ---------- Inicio: los dos tocan su personaje ---------- */
 function initStart() {
-  dressStart();
+  applyChars(); dressStart();
   $$('[data-join]').forEach(b => b.onclick = () => join(b.dataset.join));
+  $$('[data-pick]').forEach(b => b.onclick = () => pickChar(b.dataset.pick, +b.dataset.d));
   $$('[data-grade]').forEach(b => b.onclick = () => { Snd.play('click'); switchGrade(+b.dataset.grade); });
   markGrade();
 }
@@ -286,6 +343,14 @@ function dressStart() {
     b.insertAdjacentHTML('afterbegin', P[p].svg());
   });
 }
+// Cambiar de personaje con ◀ ▶ (nunca el mismo que el compañero)
+function pickChar(s, d) {
+  const ids = Object.keys(CHARS), o = s === 'A' ? 'B' : 'A';
+  let i = ids.indexOf(CHOICE[s]);
+  do { i = (i + d + ids.length) % ids.length; } while (ids[i] === CHOICE[o]);
+  CHOICE[s] = ids[i]; saveChars(); applyChars(); dressStart();
+  Snd.play('click'); Voice.say('¡' + P[s].name + '!');
+}
 function renderStart() {
   dressStart();
   $('#sp-coins').innerHTML = ['A', 'B'].map(p => `<span>${COIN}${PF.coins[p]}</span>`).join('');
@@ -296,6 +361,7 @@ function renderStart() {
 function openReset() { Snd.play('click'); overlay('ov-reset'); Voice.say('¿Empezar de nuevo? Se borran las estrellas.'); }
 function resetAll() {
   SESS.wipe(); resetMemory(); S.L = null; Snd.play('del');
+  Object.assign(CHOICE, CHOICE_DEF); saveChars(); applyChars();
   goStart();
 }
 function markGrade() { $$('[data-grade]').forEach(b => b.classList.toggle('on', +b.dataset.grade === GRADE)); }
@@ -579,7 +645,7 @@ function toggleReady(p) {
     Snd.play('ready'); tutoDone(p, 'ready');
     const o = p === 'A' ? 'B' : 'A';
     if (S.ready[o]) run();
-    else { setBubble(`✅ ⏳ ${o === 'A' ? '🤖' : '🐱'}`); Voice.say(`¡Esperando a ${P[o].name}!`); }
+    else { setBubble(`✅ ⏳ ${P[o].emo}`); Voice.say(`¡Esperando a ${P[o].name}!`); }
   } else Snd.play('del');
 }
 function unready(p) {
@@ -735,7 +801,7 @@ async function run() {
   $('#board').style.setProperty('--step', (stepMs() * .85) / 1000 + 's');
   for (const p of Engine.order(S.L)) {
     $$('.panel').forEach(el => el.classList.toggle('active', el.dataset.p === p));
-    setBubble(p === 'A' ? '🤖 👣' : '🐱 👣');
+    setBubble(P[p].emo + ' 👣');
     const res = await runRobot(p);
     markRun(p, null);
     if (!res.ok) return fail(p, res.reason);
@@ -1130,7 +1196,7 @@ function duoReady(p) {
 }
 function duoPlay() {
   const mk = (p, who) => ({ custom: true, text: '🎨 ' + who, say: `¡Ahora el nivel que inventó ${P[p].name}!`, tools: ['u', 'd', 'l', 'r', 'j', 'rep'], max: 14, need: true, first: 'A', map: DUO[p].grid.map(r => r.join('')) });
-  const levels = [mk('A', '🤖'), mk('B', '🐱')];
+  const levels = [mk('A', P.A.emo), mk('B', P.B.emo)];
   setTimeout(() => { Snd.play('go'); startLevel(0, levels[0]); S.duo = { levels, i: 0 }; }, 500);
 }
 

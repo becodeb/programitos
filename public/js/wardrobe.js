@@ -11,7 +11,8 @@
   const SLOTS = ['head', 'face', 'hand', 'trail'];
   const SLOT_ICO = { head: '🎩', face: '🕶️', hand: '🎈', trail: '👣' };
   // Puntos de anclaje de cada personaje en su dibujo de 100x100: ojos, nariz/boca y mano
-  const AN = { A: { ex: 10, ey: 44, ny: 52, hx: 89, hy: 46 }, B: { ex: 12, ey: 46, ny: 57, hx: 89, hy: 62 } };
+  const AN = { A: { ex: 10, ey: 44, ny: 52, hx: 89, hy: 46 }, B: { ex: 12, ey: 46, ny: 57, hx: 89, hy: 62 },
+    coco: { ex: 11, ey: 43, ny: 56, hx: 90, hy: 56 }, kiwi: { ex: 11, ey: 46, ny: 58, hx: 92, hy: 58 } };
   const st = (f, s, w) => `fill="${f}" stroke="${s}" stroke-width="${w || 2.5}" stroke-linejoin="round"`;
   const star = (cx, cy, r, f) => { const p = []; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; p.push((cx + rr * Math.cos(a)).toFixed(1) + ',' + (cy + rr * Math.sin(a)).toFixed(1)); } return `<polygon points="${p.join(' ')}" fill="${f}" stroke="#c99a00" stroke-width="1.5" stroke-linejoin="round"/>`; };
   // id, slot, precio (3 a 15), cómo se dibuja (a = anclaje), recorte para la celda del ropero (vb)
